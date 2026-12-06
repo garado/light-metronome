@@ -74,7 +74,7 @@ class TapTempoScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(horizontal = 32.dp),
+                        .padding(start = 32.dp, end = 32.dp, bottom = 48.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
