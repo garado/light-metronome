@@ -37,6 +37,7 @@ class EditBpmScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Uni
         val currentBpm by MetronomeState.bpm.collectAsState()
         val themeColors by LightThemeController.colors.collectAsState()
         var draft by remember { mutableStateOf(currentBpm.toString()) }
+        var hasEdited by remember { mutableStateOf(false) }
 
         fun submit() {
             draft.toIntOrNull()?.let { MetronomeState.setBpm(it) }
@@ -75,8 +76,18 @@ class EditBpmScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Uni
                 }
 
                 NumericKeypad(
-                    onDigit = { digit -> if (draft.length < MAX_BPM_DIGITS) draft += digit },
-                    onBackspace = { draft = draft.dropLast(1) },
+                    onDigit = { digit ->
+                        if (!hasEdited) {
+                            draft = digit
+                            hasEdited = true
+                        } else if (draft.length < MAX_BPM_DIGITS) {
+                            draft += digit
+                        }
+                    },
+                    onBackspace = {
+                        hasEdited = true
+                        draft = draft.dropLast(1)
+                    },
                     onSubmit = { submit() },
                 )
             }

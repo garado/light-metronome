@@ -18,6 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
 import com.thelightphone.sdk.InitialScreen
 import com.thelightphone.sdk.SealedLightActivity
@@ -33,6 +34,8 @@ import com.thelightphone.sdk.ui.LightThemeController
 import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.lightClickable
 
+private const val BPM_TEXT_SCALE = 1.3f
+private val BPM_TEXT_BOTTOM_SPACING = 16.dp
 private val TRANSPORT_ICON_SIZE = 40.dp
 private val TRANSPORT_BAR_THICKNESS = 3.dp
 private val TRANSPORT_BAR_LENGTH_FRACTION = 0.6f
@@ -50,24 +53,26 @@ class HomeScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Unit>(
         val themeColors by LightThemeController.colors.collectAsState()
 
         LightTheme(colors = themeColors) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(LightThemeTokens.colors.background),
             ) {
                 Column(
                     modifier = Modifier
-                        .weight(1f)
+                        .align(Alignment.Center)
                         .fillMaxWidth()
                         .padding(horizontal = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
                 ) {
                     // BPM
                     LightText(
                         text = bpm.toString(),
                         variant = LightTextVariant.Title,
-                        modifier = Modifier.lightClickable { navigateTo(::EditBpmScreen) },
+                        modifier = Modifier
+                            .padding(bottom = BPM_TEXT_BOTTOM_SPACING)
+                            .scale(BPM_TEXT_SCALE)
+                            .lightClickable { navigateTo(::EditBpmScreen) },
                     )
 
                     // Play + pause
@@ -111,6 +116,7 @@ class HomeScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Unit>(
                 }
 
                 HomeBottomBar(
+                    modifier = Modifier.align(Alignment.BottomCenter),
                     onSettingsClick = { navigateTo(::SettingsScreen) },
                 )
             }
@@ -183,8 +189,9 @@ private fun Bar(horizontal: Boolean) {
 }
 
 @Composable
-private fun HomeBottomBar(onSettingsClick: () -> Unit) {
+private fun HomeBottomBar(modifier: Modifier = Modifier, onSettingsClick: () -> Unit) {
     LightBottomBar(
+        modifier = modifier,
         items = listOf(
             LightBarButton.Icon(
                 painter = tintedPainter(R.drawable.ic_note, LightThemeTokens.colors.content),
