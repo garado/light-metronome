@@ -44,7 +44,6 @@ object MetronomeState {
             MetronomeSetting("Invert Colors", enabled = false),
             MetronomeSetting("Haptic Feedback", enabled = true),
             MetronomeSetting("Downbeat Accent", enabled = true),
-            MetronomeSetting("Keep Screen Awake", enabled = false),
         )
     )
     val settings: StateFlow<List<MetronomeSetting>> = _settings.asStateFlow()
