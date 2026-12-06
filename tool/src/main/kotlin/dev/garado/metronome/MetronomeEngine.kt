@@ -91,16 +91,6 @@ object MetronomeEngine {
         val subdivisions: Int,
     )
 
-    private val Subdivision.subdivisionCount: Int
-        get() = when (this) {
-            Subdivision.QUARTER -> 1
-            Subdivision.EIGHTH -> 2
-            Subdivision.TRIPLET -> 3
-            Subdivision.SIXTEENTH -> 4
-            Subdivision.QUINTUPLET -> 5
-            Subdivision.SEXTUPLET -> 6
-        }
-
     private fun start(bpm: Int, beatsPerMeasure: Int, subdivisions: Int) {
         stop()
 

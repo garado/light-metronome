@@ -4,13 +4,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class Subdivision(val label: String) {
-    QUARTER("Quarter"),
-    EIGHTH("Eighth"),
-    TRIPLET("Triplet"),
-    SIXTEENTH("Sixteenth"),
-    QUINTUPLET("Quintuplet"),
-    SEXTUPLET("Sextuplet"),
+enum class Subdivision(val label: String, val subdivisionCount: Int) {
+    QUARTER("Quarter", subdivisionCount = 1),
+    EIGHTH("Eighth", subdivisionCount = 2),
+    TRIPLET("Triplet", subdivisionCount = 3),
+    SIXTEENTH("Sixteenth", subdivisionCount = 4),
+    QUINTUPLET("Quintuplet", subdivisionCount = 5),
+    SEXTUPLET("Sextuplet", subdivisionCount = 6),
 }
 
 data class MetronomeSetting(val label: String, val enabled: Boolean)
