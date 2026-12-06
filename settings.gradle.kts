@@ -13,20 +13,14 @@ val localPropertiesFile = file("local.properties")
 if (localPropertiesFile.exists()) {
     localPropertiesFile.inputStream().use { localProperties.load(it) }
 }
-val ghUsername = localProperties.getProperty("gpr.user") ?: System.getenv("GH_PACKAGES_USER")
-val ghPassword = localProperties.getProperty("gpr.key") ?: System.getenv("GH_PACKAGES_TOKEN")
 
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
         maven {
-            name = "GitHubPackages-Keyboard"
-            url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
-            credentials {
-                username = ghUsername
-                password = ghPassword
-            }
+            name = "JitPack"
+            url = uri("https://jitpack.io")
         }
     }
     versionCatalogs {
@@ -51,6 +45,18 @@ project(":sdk:ui").projectDir = file("light-sdk/sdk/ui")
 
 include(":sdk:client")
 project(":sdk:client").projectDir = file("light-sdk/sdk/client")
+
+include(":sdk:digest")
+project(":sdk:digest").projectDir = file("light-sdk/sdk/digest")
+
+include(":sdk:trust")
+project(":sdk:trust").projectDir = file("light-sdk/sdk/trust")
+
+include(":sdk:trust-apksig")
+project(":sdk:trust-apksig").projectDir = file("light-sdk/sdk/trust-apksig")
+
+include(":sdk:trust-android-validation")
+project(":sdk:trust-android-validation").projectDir = file("light-sdk/sdk/trust-android-validation")
 
 include(":sdk:server")
 project(":sdk:server").projectDir = file("light-sdk/sdk/server")
