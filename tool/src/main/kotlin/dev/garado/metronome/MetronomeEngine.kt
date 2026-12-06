@@ -119,10 +119,9 @@ object MetronomeEngine {
         val track = AudioTrack(attrs, format, minBuf, AudioTrack.MODE_STREAM, 0)
         audioTrack = track
         track.play()
-        track.write(ShortArray(minBuf / 2), 0, minBuf / 2) // prime the pipeline
 
         var currentBeat = 0
-        var writePosition = (minBuf / 2).toLong()
+        var writePosition = 0L
         val timestamp = AudioTimestamp()
         val nsPerFrame = 1_000_000_000L / SAMPLE_RATE
 
