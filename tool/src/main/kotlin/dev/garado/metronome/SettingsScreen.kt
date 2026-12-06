@@ -42,7 +42,7 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Un
                     .fillMaxSize()
                     .background(LightThemeTokens.colors.background),
             ) {
-                LightTopBar(center = LightTopBarCenter.Text("Settings"))
+                LightTopBar(center = LightTopBarCenter.Text("Settings (v${BuildConfig.VERSION_NAME})"))
 
                 LazyColumn(
                     modifier = Modifier
