@@ -91,8 +91,19 @@ object MetronomeEngine {
         val subdivisions: Int,
     )
 
+    // survive tick-loop restarts and only reset when the track itself is recreated
+    private var currentBeat = 0
+    private var writePosition = 0L
+
     private fun start(bpm: Int, beatsPerMeasure: Int, subdivisions: Int) {
-        stop()
+        val track = audioTrack ?: createTrack().also {
+            audioTrack = it
+            currentBeat = 0
+            writePosition = 0L
+            it.play()
+        }
+
+        tickTask?.cancel(true)
 
         val beatSamples = ((60.0 / bpm) * SAMPLE_RATE).toInt()
         val subSamples = beatSamples / subdivisions
@@ -102,26 +113,6 @@ object MetronomeEngine {
         // up for the next click, which sounds super wonky.
         val silence = ShortArray(beatSamples) { i -> (i % 2).toShort() }
 
-        val attrs = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_MEDIA)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-        val format = AudioFormat.Builder()
-            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-            .setSampleRate(SAMPLE_RATE)
-            .build()
-        val minBuf = AudioTrack.getMinBufferSize(
-            SAMPLE_RATE,
-            AudioFormat.CHANNEL_OUT_MONO,
-            AudioFormat.ENCODING_PCM_16BIT,
-        )
-        val track = AudioTrack(attrs, format, minBuf, AudioTrack.MODE_STREAM, 0)
-        audioTrack = track
-        track.play()
-
-        var currentBeat = 0
-        var writePosition = 0L
         val timestamp = AudioTimestamp()
         val nsPerFrame = 1_000_000_000L / SAMPLE_RATE
 
@@ -155,6 +146,24 @@ object MetronomeEngine {
                 }
             }
         }
+    }
+
+    private fun createTrack(): AudioTrack {
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        val format = AudioFormat.Builder()
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(SAMPLE_RATE)
+            .build()
+        val minBuf = AudioTrack.getMinBufferSize(
+            SAMPLE_RATE,
+            AudioFormat.CHANNEL_OUT_MONO,
+            AudioFormat.ENCODING_PCM_16BIT,
+        )
+        return AudioTrack(attrs, format, minBuf, AudioTrack.MODE_STREAM, 0)
     }
 
     private fun stop() {
