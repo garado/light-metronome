@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -43,6 +44,14 @@ class TapTempoScreen(
         val bpm by MetronomeState.bpm.collectAsState()
         val themeColors by LightThemeController.colors.collectAsState()
         val calculator = remember { TapTempoCalculator() }
+
+        DisposableEffect(Unit) {
+            val wasPlaying = MetronomeState.isPlaying.value
+            if (wasPlaying) MetronomeState.togglePlaying()
+            onDispose {
+                if (wasPlaying) MetronomeState.togglePlaying()
+            }
+        }
 
         fun onTap() {
             val now = SystemClock.elapsedRealtime()
